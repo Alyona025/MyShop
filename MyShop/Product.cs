@@ -8,10 +8,10 @@ namespace MyShop
 {
     class Product
     {
-        public string Title;
-        public int Price;
-        public int Count;
-        public int Id;
+        public string Title { get; set; }
+        public int Price { get; set; }
+        public int Count { get; set; }
+        public int Id { get; set; }
         private static int NextId = 0;
 
         public Product(string title, int price, int count)

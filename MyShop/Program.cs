@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.IO;        // для работы с файлами
+using System.Text.Json;   // для сериализации/десериализации JSON
 
 namespace MyShop
 {
@@ -10,14 +9,15 @@ namespace MyShop
     {
         static void Main()
         {
+
+            string filename = "products.json";
+
+            SaveData saveData = SaveLoadJson.Load();
+
             Shop shop = new Shop("Пятёрочка");
+            shop.products= saveData.products;
 
-            shop.products.Add(new Product("Хлеб", 25, 10));
-            shop.products.Add(new Product("Молоко", 80, 15));
-            shop.products.Add(new Product("Сок", 130, 3));
-            shop.products.Add(new Product("Пельмени", 100, 5));
-
-            int profit = 0;
+            int profit = saveData.profit;
             while (true) //начинается цикл
             {
                 Console.WriteLine($"Прибыль магазина {shop.Name}: {profit} рублей");
@@ -38,7 +38,7 @@ namespace MyShop
                     if (id == product.Id)
                     {
 
-                    found = true;
+                        found = true;
 
                         if (count < 0)
                         {
@@ -50,14 +50,15 @@ namespace MyShop
                             Console.WriteLine("Нет столько товаров");
                             Console.ReadLine();
                         }
-                        else
+                        else //если все условия соблюдены, то выполняется основная команда 
                         {
                             profit += product.Price * count;
                             product.Count -= count;
+                            SaveLoadJson.Save(new SaveData(profit, shop.products));
                             break;
                         }
                     }
-                   
+
                 }
                 if (!found)
                 {
@@ -65,8 +66,12 @@ namespace MyShop
                     Console.ReadLine();
                 }
                 Console.Clear();
+
             } //заканчивается цикл while.
 
         }
+
     }
+
 }
+

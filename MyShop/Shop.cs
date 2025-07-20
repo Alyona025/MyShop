@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace MyShop
 {
+
     class Shop
     {
         public List<Product> products = new List<Product>();
